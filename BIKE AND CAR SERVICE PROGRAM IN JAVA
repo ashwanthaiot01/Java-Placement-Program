@@ -1,0 +1,76 @@
+import java.util.*;
+abstract class VehicleService {
+String customerName;
+String vechileNumber;
+String servicType;
+VehicleService(String customerName,String vechileNumber,String servicType)
+{
+this.customerName=customerName;
+this.vechileNumber=vechileNumber;
+this.servicType=servicType;
+}
+
+void displayServiceDetails() {
+System.out.println("customerName:"+customerName);
+System.out.println("vechileNumber:"+vechileNumber);
+System.out.println("ServiceType:"+servicType);
+}
+
+abstract double calculateServiceCharge();
+}
+class CarService extends VehicleService {
+double sparePartsCost;
+double servicCharge=2000;
+
+CarService(String customerName,String vechileNumber,String servicType,double sparePartsCost)
+{
+super(customerName,vechileNumber,servicType);
+this.sparePartsCost=sparePartsCost;
+
+}
+double calculateServiceCharge() {
+return servicCharge+sparePartsCost;
+}
+void displayServiceDetails1() {
+displayServiceDetails();
+System.out.println("Vechile Category:"+"Car");
+System.out.println("sparePartsCost:"+sparePartsCost);
+System.out.println("TotalCost:"+calculateServiceCharge());
+
+System.out.println("- - - - - - - - - - - - - - - - - - -");
+}
+}
+class BikeService extends VehicleService {
+double sparePartsCost;
+
+BikeService(String customerName,String vechileNumber,String servicType,double sparePartsCost)
+{
+super(customerName,vechileNumber,servicType);
+this.sparePartsCost=sparePartsCost;
+}
+double calculateServiceCharge() {
+return 800+sparePartsCost;
+}
+void displayServiceDetails1() {
+displayServiceDetails();
+System.out.println("Vechile Category:"+"bike");
+System.out.println("Saprecost:"+sparePartsCost);
+System.out.println("TotalCost:"+calculateServiceCharge());
+System.out.println("- - - - - - - - - - - - - - - - - - -");
+
+
+}
+
+}
+class Main {
+public static void main(String...args) {
+VehicleService service;
+service=new CarService("Arun","TN10AB1234","GENERAL SERVICE",3500.0);
+((CarService)service).displayServiceDetails1();
+service=new BikeService("Priya","TN11A345","oil Service",1200.0);
+((BikeService)service).displayServiceDetails1();
+service=new CarService("Ashwanth","TN10AB1234","Engine SERVICE",2500.0);
+((CarService)service).displayServiceDetails1();
+
+}
+}
